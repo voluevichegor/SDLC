@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T10:00:00.000Z" version="24.7.17">
+  <diagram id="keynest-uml" name="Диаграмма развёртывания — Разблокировка хранилища KeyNest">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2040" pageHeight="1280" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="«device»&lt;br/&gt;&lt;b&gt;Рабочая станция пользователя (Windows 10/11 / Ubuntu 22.04+)&lt;/b&gt;" style="shape=cube;size=18;direction=south;verticalAlign=top;align=left;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;" vertex="1" parent="1">
+          <mxGeometry x="44" y="54" width="1932" height="1182" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="«artifact»&lt;br/&gt;&lt;b&gt;keynest-user-data&lt;/b&gt;&lt;br/&gt;vault/ (personal.knv, personal.key, backup/)&lt;br/&gt;profile/ (profile_state.ini, keynest.log)" style="shape=note;size=16;verticalAlign=top;align=left;html=1;whiteSpace=wrap;fillColor=#f2f6fc;strokeColor=#1e2228;" vertex="1" parent="2">
+          <mxGeometry x="46" y="91" width="860" height="480" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="«artifact»&lt;br/&gt;&lt;b&gt;KeyNest-1.0-bundle&lt;/b&gt;&lt;br/&gt;bin/ (keynest-gui, list_entries)&lt;br/&gt;lib/ (keynest_core.lib, Qt6Widgets, libsodium)" style="shape=note;size=16;verticalAlign=top;align=left;html=1;whiteSpace=wrap;fillColor=#f2f6fc;strokeColor=#1e2228;" vertex="1" parent="2">
+          <mxGeometry x="966" y="91" width="920" height="480" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="«component»&lt;br/&gt;&lt;b&gt;VaultStorageAndAudit&lt;/b&gt;" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;" vertex="1" parent="2">
+          <mxGeometry x="86" y="791" width="430" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="«component»&lt;br/&gt;&lt;b&gt;KeyNestCoreEngine&lt;/b&gt;" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;" vertex="1" parent="2">
+          <mxGeometry x="756" y="791" width="430" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="«component»&lt;br/&gt;&lt;b&gt;UnlockUiApp&lt;/b&gt;" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;" vertex="1" parent="2">
+          <mxGeometry x="1416" y="791" width="380" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="«manifest»" style="endArrow=open;dashed=1;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="3" target="5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="«manifest»" style="endArrow=open;dashed=1;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="4" target="6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="«manifest»" style="endArrow=open;dashed=1;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="4" target="7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="IVaultRepository / IProfileStore" style="endArrow=none;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="5" target="6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="IUnlockService" style="endArrow=none;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="6" target="7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

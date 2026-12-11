@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T10:00:00.000Z" version="24.7.17">
+  <diagram id="keynest-uml" name="Диаграмма классов — Разблокировка хранилища KeyNest">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2240" pageHeight="1440" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="«external class»&lt;br/&gt;&lt;b&gt;Qt6::QDialog&lt;/b&gt;&lt;hr/&gt;- modal: bool = true&lt;br/&gt;- result_code: int = 0&lt;hr/&gt;+ exec(): int&lt;br/&gt;+ accept(): void&lt;br/&gt;+ reject(): void" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dbe8f7;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="40" width="490" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="«interface»&lt;br/&gt;&lt;b&gt;keynest::ICryptoProvider&lt;/b&gt;&lt;hr/&gt;&lt;hr/&gt;+ derive_key(pwd: SecureBuffer&amp;, keyfile: span, hdr): SecureBuffer&lt;br/&gt;+ encrypt_aead(key: SecureBuffer&amp;, hdr, plain): vector&amp;lt;uint8&amp;gt;&lt;br/&gt;+ decrypt_aead(key: SecureBuffer&amp;, hdr, cipher, out): bool" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dbe8f7;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="600" y="40" width="520" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="«interface»&lt;br/&gt;&lt;b&gt;keynest::IVaultRepository&lt;/b&gt;&lt;hr/&gt;&lt;hr/&gt;+ read_file(path: path&amp;, out: VaultFileData&amp;): bool&lt;br/&gt;+ write_atomic(path: path&amp;, data: span&amp;lt;const uint8&amp;gt;): bool&lt;br/&gt;+ list_backups(dir: path&amp;, stem: string&amp;): vector&amp;lt;path&amp;gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dbe8f7;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="40" width="500" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="«interface»&lt;br/&gt;&lt;b&gt;keynest::IProfileStore&lt;/b&gt;&lt;hr/&gt;&lt;hr/&gt;+ load_state(vault_id: string&amp;): AppProfileState&lt;br/&gt;+ save_state(vault_id: string&amp;, st: AppProfileState&amp;): bool" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dbe8f7;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1740" y="40" width="450" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;keynest::gui::UnlockDialog&lt;/b&gt;&lt;hr/&gt;- service_: UnlockService&amp;&lt;br/&gt;- vault_path_: QString&lt;br/&gt;- keyfile_path_: QString&lt;br/&gt;- backoff_timer_: QTimer&lt;hr/&gt;+ «create» UnlockDialog(svc: UnlockService&amp;)&lt;br/&gt;+ on_unlock_clicked(): void&lt;br/&gt;+ show_backoff_countdown(sec: uint32): void&lt;br/&gt;+ prompt_backup_restore(backups: vector&amp;lt;path&amp;gt;): void" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="355" width="490" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="&lt;b&gt;keynest::KeyNestCryptoProvider&lt;/b&gt;&lt;hr/&gt;+ kKeySizeBytes: size_t = 32  {static}&lt;br/&gt;+ kTagSizeBytes: size_t = 16  {static}&lt;hr/&gt;+ «create» KeyNestCryptoProvider()&lt;br/&gt;+ derive_key(pwd: SecureBuffer&amp;, keyfile: span, hdr): SecureBuffer&lt;br/&gt;+ encrypt_aead(key: SecureBuffer&amp;, hdr, plain): vector&amp;lt;uint8&amp;gt;&lt;br/&gt;+ decrypt_aead(key: SecureBuffer&amp;, hdr, cipher, out): bool" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="600" y="355" width="520" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;keynest::FileVaultRepository&lt;/b&gt;&lt;hr/&gt;- backup_limit_: size_t = 10&lt;hr/&gt;+ «create» FileVaultRepository(backup_limit: size_t = 10)&lt;br/&gt;+ read_file(path: path&amp;, out: VaultFileData&amp;): bool&lt;br/&gt;+ write_atomic(path: path&amp;, data: span&amp;lt;const uint8&amp;gt;): bool&lt;br/&gt;+ list_backups(dir: path&amp;, stem: string&amp;): vector&amp;lt;path&amp;gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="355" width="500" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="&lt;b&gt;keynest::FileProfileStore&lt;/b&gt;&lt;hr/&gt;- profile_dir_: filesystem::path&lt;hr/&gt;+ «create» FileProfileStore(profile_dir: path)&lt;br/&gt;+ load_state(vault_id: string&amp;): AppProfileState&lt;br/&gt;+ save_state(vault_id: string&amp;, st: AppProfileState&amp;): bool" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1740" y="355" width="450" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="&lt;b&gt;keynest::UnlockService&lt;/b&gt;&lt;hr/&gt;- crypto_: ICryptoProvider&amp;&lt;br/&gt;- repo_: IVaultRepository&amp;&lt;br/&gt;- profile_: IProfileStore&amp;&lt;br/&gt;- logger_: RotatingLogger&amp;&lt;hr/&gt;+ «create» UnlockService(crypto, repo, profile, logger)&lt;br/&gt;+ unlock(req: UnlockRequest&amp;): UnlockResult&lt;br/&gt;+ create_vault(path, pwd, keyfile, plain): bool&lt;br/&gt;+ remaining_lockout_sec(vault_id, now_sec): uint32" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="760" width="490" height="295" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="«external library»&lt;br/&gt;&lt;b&gt;libsodium::CryptoBindings&lt;/b&gt;&lt;hr/&gt;+ crypto_pwhash_ALG_ARGON2ID13: int  {static}&lt;br/&gt;+ crypto_aead_xchacha20poly1305_ABYTES: size_t = 16  {static}&lt;hr/&gt;+ crypto_pwhash(out, pwd, salt, ops, mem): int  {static}&lt;br/&gt;+ crypto_generichash_blake2b(out, in): int  {static}&lt;br/&gt;+ crypto_aead_xchacha20poly1305_ietf_decrypt(...): int  {static}&lt;br/&gt;+ sodium_memzero(ptr: void*, len: size_t): void  {static}" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dbe8f7;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="600" y="760" width="520" height="255" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="«struct»&lt;br/&gt;&lt;b&gt;keynest::VaultHeader&lt;/b&gt;&lt;hr/&gt;+ kHeaderSizeBytes: size_t = 56  {static}&lt;br/&gt;+ kFlagKeyfile: uint16 = 0x0001  {static}&lt;br/&gt;+ format_version: uint16 = 1&lt;br/&gt;+ flags: uint16 = 0&lt;br/&gt;+ argon2_mem_kib: uint32 = 65536&lt;br/&gt;+ salt: array&amp;lt;uint8, 16&amp;gt;; nonce: array&amp;lt;uint8, 24&amp;gt;&lt;hr/&gt;+ requires_keyfile(): bool&lt;br/&gt;+ serialize(): vector&amp;lt;uint8&amp;gt;&lt;br/&gt;+ parse(raw: span&amp;lt;const uint8&amp;gt;, out): HeaderStatus  {static}" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="760" width="500" height="295" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;keynest::BackoffPolicy&lt;/b&gt;&lt;hr/&gt;- failed_attempts_: uint32 = 0&lt;hr/&gt;+ record_failure(): uint32&lt;br/&gt;+ record_success(): void&lt;br/&gt;+ failed_attempts(): uint32&lt;br/&gt;+ delay_for_attempts(attempts: uint32): uint32  {static}" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1740" y="760" width="450" height="255" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="&lt;b&gt;keynest::SecureBuffer&lt;/b&gt;&lt;hr/&gt;- data_: vector&amp;lt;uint8&amp;gt;&lt;hr/&gt;+ «create» SecureBuffer(sv: string_view)&lt;br/&gt;+ clear(): void&lt;br/&gt;+ bytes(): span&amp;lt;const uint8&amp;gt;&lt;br/&gt;+ ~SecureBuffer()" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="1150" width="520" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;keynest::RotatingLogger&lt;/b&gt;&lt;hr/&gt;- log_file_: filesystem::path&lt;br/&gt;- max_bytes_: size_t = 1048576; max_files_: size_t = 3&lt;br/&gt;- secrets_: vector&amp;lt;string&amp;gt;&lt;hr/&gt;+ register_secret(secret: string): void&lt;br/&gt;+ log(level: string&amp;, message: string&amp;): void&lt;br/&gt;+ sanitize(text, secrets): string  {static}" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="1150" width="560" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="" style="endArrow=block;endFill=0;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="6" target="2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="" style="endArrow=block;endFill=0;dashed=1;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="7" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="" style="endArrow=block;endFill=0;dashed=1;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="8" target="4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="" style="endArrow=block;endFill=0;dashed=1;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="9" target="5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="service_" style="startArrow=diamondThin;startFill=0;endArrow=open;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="6" target="10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="crypto_" style="startArrow=diamondThin;startFill=0;endArrow=open;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="10" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="repo_" style="startArrow=diamondThin;startFill=0;endArrow=open;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="10" target="4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="profile_" style="startArrow=diamondThin;startFill=0;endArrow=open;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="10" target="5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="logger_" style="startArrow=diamondThin;startFill=0;endArrow=open;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="10" target="15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="«use»" style="endArrow=open;dashed=1;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="7" target="11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="«use»" style="endArrow=open;dashed=1;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="7" target="14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="«use»" style="endArrow=open;dashed=1;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="8" target="12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="«use»" style="endArrow=open;dashed=1;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="10" target="12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="«use»" style="endArrow=open;dashed=1;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="10" target="13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="«use»" style="endArrow=open;dashed=1;edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1e2228;" edge="1" parent="1" source="10" target="14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
