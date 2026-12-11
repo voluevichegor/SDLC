@@ -1,0 +1,53 @@
+digraph use_cases {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans" bgcolor=white];
+  node [fontname="DejaVu Sans" fontsize=10 color=black fillcolor=white style=filled];
+  edge [fontname="DejaVu Sans" fontsize=9 color=black];
+
+  A01 [label="Пользователь" shape=plaintext];
+  A02 [label="Операционная система" shape=plaintext];
+  A03 [label="Системный таймер" shape=plaintext];
+  A04 [label="Have I Been Pwned API" shape=plaintext];
+
+  subgraph cluster_sys {
+    label="Настольный менеджер паролей KeyNest";
+    style=rounded;
+    UC01 [label="Создание хранилища"];
+    UC02 [label="Разблокировка хранилища"];
+    UC03 [label="Блокировка хранилища"];
+    UC04 [label="Ведение записей, папок и корзины"];
+    UC05 [label="Поиск и копирование секретов"];
+    UC06 [label="Генерация паролей и оценка стойкости"];
+    UC07 [label="Проведение аудита безопасности"];
+    UC08 [label="Просмотр кодов 2FA (TOTP)"];
+    UC09 [label="Импорт и экспорт данных"];
+    UC10 [label="Настройка параметров и смена пароля"];
+    UC11 [label="Формирование карточки Emergency Kit"];
+
+    UC12 [label="Проверка ключа и целостности KNV1"];
+    UC13 [label="Подключение ключевого файла"];
+    UC14 [label="Задержка при неудачных попытках"];
+    UC15 [label="Восстановление из резервной копии"];
+    UC16 [label="Атомарное сохранение и резервная копия"];
+    UC17 [label="Запись события в журнал"];
+    UC18 [label="k-анонимная проверка утечек HIBP"];
+  }
+
+  A01 -> {UC01 UC02 UC03 UC04 UC05 UC06 UC07 UC08 UC09 UC10 UC11} [dir=none];
+  A02 -> {UC03 UC05 UC11} [dir=none];
+  A03 -> {UC03 UC07 UC08} [dir=none];
+  A04 -> UC18 [dir=none];
+
+  UC02 -> UC12 [style=dashed label="«include»"];
+  UC13 -> UC01 [style=dashed label="«extend»"];
+  UC13 -> UC02 [style=dashed label="«extend»"];
+  UC14 -> UC02 [style=dashed label="«extend»"];
+  UC15 -> UC02 [style=dashed label="«extend»"];
+  UC01 -> UC16 [style=dashed label="«include»"];
+  UC04 -> UC16 [style=dashed label="«include»"];
+  UC10 -> UC16 [style=dashed label="«include»"];
+  UC02 -> UC17 [style=dashed label="«include»"];
+  UC03 -> UC17 [style=dashed label="«include»"];
+  UC09 -> UC17 [style=dashed label="«include»"];
+  UC18 -> UC07 [style=dashed label="«extend»"];
+}

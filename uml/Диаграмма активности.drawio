@@ -1,0 +1,79 @@
+<mxfile host="Electron" agent="draw.io">
+  <diagram name="Диаграмма активности" id="act-unlock-1">
+    <mxGraphModel dx="1660" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1660" pageHeight="1080">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n_start" value="Начало" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="165" y="42" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="n_open" value="Открытие окна разблокировки и подстановка последнего пути" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="130" y="129" width="220" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="n_delay" value="Активна временная задержка входа?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="130" y="241" width="220" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="n_input" value="Ожидание ввода мастер-пароля и выбора файла хранилища" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="130" y="384" width="220" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="n_hdr" value="Чтение заголовка файла и проверка сигнатуры и версии" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="130" y="639" width="220" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="n_kf" value="Установлен признак ключевого файла?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="805" y="132" width="220" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="n_kdf" value="Выработка ключа в фоновом потоке и проверка подлинности" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="800" y="277" width="230" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ok" value="Расшифровка и тег подлинности верны?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="805" y="402" width="220" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="n_reset" value="Сброс счётчика ошибок и затирание буфера пароля" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="800" y="550" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n_purge" value="Автоочистка корзины старше 30 дней и сохранение" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="800" y="759" width="230" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="n_main" value="Открытие главного окна и запуск таймера бездействия" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="800" y="865" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n_end" value="Конец" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="840" y="982" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ae1" value="" style="html=1;strokeColor=#000000;" edge="1" parent="1" source="n_start" target="n_open">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae2" value="" style="html=1;strokeColor=#000000;" edge="1" parent="1" source="n_open" target="n_delay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae3" value="" style="html=1;strokeColor=#000000;" edge="1" parent="1" source="n_delay" target="n_input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae4" value="" style="html=1;strokeColor=#000000;" edge="1" parent="1" source="n_input" target="n_hdr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae5" value="" style="html=1;strokeColor=#000000;" edge="1" parent="1" source="n_hdr" target="n_kf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae6" value="" style="html=1;strokeColor=#000000;" edge="1" parent="1" source="n_kf" target="n_kdf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae7" value="" style="html=1;strokeColor=#000000;" edge="1" parent="1" source="n_kdf" target="n_ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae8" value="" style="html=1;strokeColor=#000000;" edge="1" parent="1" source="n_ok" target="n_reset">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae9" value="" style="html=1;strokeColor=#000000;" edge="1" parent="1" source="n_reset" target="n_purge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae10" value="" style="html=1;strokeColor=#000000;" edge="1" parent="1" source="n_purge" target="n_main">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae11" value="" style="html=1;strokeColor=#000000;" edge="1" parent="1" source="n_main" target="n_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,106 @@
+<mxfile host="Electron" agent="draw.io">
+  <diagram name="Диаграмма последовательности" id="seq-unlock-1">
+    <mxGraphModel dx="1805" dy="1295" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1805" pageHeight="1295">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p_U" value="Пользователь" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="67" y="24" width="160" height="1235" as="geometry" />
+        </mxCell>
+        <mxCell id="p_UI" value="Окно разблокировки" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="292" y="24" width="160" height="1235" as="geometry" />
+        </mxCell>
+        <mxCell id="p_C" value="Контроллер сеанса" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="517" y="24" width="160" height="1235" as="geometry" />
+        </mxCell>
+        <mxCell id="p_W" value="Поток криптографии" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="742" y="24" width="160" height="1235" as="geometry" />
+        </mxCell>
+        <mxCell id="p_S" value="Хранилище KNV1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="967" y="24" width="160" height="1235" as="geometry" />
+        </mxCell>
+        <mxCell id="p_M" value="Главное окно" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="1192" y="24" width="160" height="1235" as="geometry" />
+        </mxCell>
+        <mxCell id="p_L" value="Служба журналирования" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="1417" y="24" width="160" height="1235" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="Выбор файла и ввод мастер-пароля" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_U" target="p_UI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" value="Запрос разблокировки хранилища" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_UI" target="p_C">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" value="Чтение заголовка и проверка версии" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_C" target="p_S">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" value="Заголовок, соль и признак ключа" style="dashed=1;endArrow=open;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_S" target="p_C">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" value="Выработка ключа и расшифровка в фоне" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_C" target="p_W">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m6" value="Хеширование ключевого файла и Argon2id" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_W" target="p_W">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m7" value="Проверка тега подлинности и расшифровка" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_W" target="p_W">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m8" value="Сеанс хранилища и затирание пароля" style="dashed=1;endArrow=open;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_W" target="p_C">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m9" value="Запись успешного открытия в журнал" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_C" target="p_L">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m10" value="Сохранение строки в файл журнала" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_L" target="p_L">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m11" value="Событие входа зафиксировано" style="dashed=1;endArrow=open;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_L" target="p_C">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m12" value="Сброс счётчика ошибок и поиск корзины &gt; 30 дн." style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_C" target="p_C">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m13" value="Атомарное сохранение очищенного хранилища" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_C" target="p_S">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m14" value="Сохранение подтверждено" style="dashed=1;endArrow=open;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_S" target="p_C">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m15" value="Передача записей и запуск таймера бездействия" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_C" target="p_M">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m16" value="Отображение раздела «Все записи»" style="dashed=1;endArrow=open;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_M" target="p_U">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m17" value="Ввод неверного мастер-пароля" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_U" target="p_UI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m18" value="Повторный запрос разблокировки" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_UI" target="p_C">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m19" value="Попытка расшифровки хранилища" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_C" target="p_W">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m20" value="Ошибка проверки подлинности данных" style="dashed=1;endArrow=open;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_W" target="p_C">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m21" value="Увеличение счётчика и расчёт задержки (2..30 с)" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_C" target="p_C">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m22" value="Запись отказа входа в журнал" style="endArrow=block;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_C" target="p_L">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m23" value="Событие отказа сохранено" style="dashed=1;endArrow=open;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_L" target="p_C">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m24" value="Сообщение об ошибке и таймер задержки" style="dashed=1;endArrow=open;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_C" target="p_UI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m25" value="Очистка поля и обратный отсчёт" style="dashed=1;endArrow=open;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="p_UI" target="p_U">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
