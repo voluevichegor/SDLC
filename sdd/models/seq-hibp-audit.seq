@@ -1,0 +1,24 @@
+title: Аудит безопасности и k-анонимная проверка HIBP (REQ-INT-001, REQ-FUNC-013-2)
+participant U: Пользователь
+participant UI: AuditDialog
+participant A: SecurityAuditor (Core)
+participant H: HibpClient (Qt Network)
+participant API: api.pwnedpasswords.com
+
+U -> UI: Открывает «Аудит» или нажимает «Проверить утечки сейчас»
+UI -> A: runLocalAudit(entries)
+A --> UI: Слабые, повторяющиеся, старые, рекомендации 2FA + оценка 0..100
+== Проверка утечек включена в настройках ==
+UI -> A: collectUniqueSha1Prefixes(entries)
+A --> UI: Множество уникальных 5-символьных префиксов
+UI -> H: fetchRanges(prefixes, timeout=10s)
+H -> API: GET /range/{prefix5} (HTTPS, Add-Padding: true)
+== Нет подключения или таймаут 10 с ==
+API --> H: Ошибка сети / таймаут
+H --> UI: networkUnavailable()
+UI --> U: «Проверка утечек недоступна» + показать локальный аудит
+== Ответ получен ==
+API --> H: Список суффиксов SUFFIX:COUNT (200 OK)
+H --> A: matchSuffixesLocally(entries, ranges)
+A --> UI: Обновлённый список утечек и оценка хранилища 0..100
+UI --> U: Отобразить проблемы по опасности и ссылку Have I Been Pwned

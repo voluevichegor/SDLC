@@ -1,0 +1,54 @@
+digraph components {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans" bgcolor=white pad=0.3];
+  node  [fontname="DejaVu Sans" fontsize=10 style="rounded,filled" fillcolor="#f5f7fa" color="#52606d" shape=box];
+  edge  [fontname="DejaVu Sans" fontsize=9 color="#52606d"];
+
+  subgraph cluster_gui {
+    label="keynest-gui (Qt 6 Widgets + PrintSupport + Network)";
+    style="rounded"; color="#2f6db3";
+    ctrl   [label="AppController\nуправление сессией, таймеры" fillcolor="#dbe8f7"];
+    dialogs[label="Окна и диалоги\nUnlock, Main, Entry, Generator,\nAudit, Settings, EmergencyKit"];
+    hibp   [label="HibpClient\nQNetworkAccessManager (HTTPS)"];
+    pdf    [label="EmergencyKitExporter\nQPrinter / QTextDocument (PDF)"];
+  }
+
+  subgraph cluster_platform {
+    label="keynest-platform (изолированный слой ОС)";
+    style="rounded"; color="#4f9a5c";
+    clip   [label="ISecureClipboard\nWin32 Win+V / Linux KDE"];
+    watch  [label="ISessionWatcher\nWin32 WTS / Linux D-Bus"];
+  }
+
+  subgraph cluster_core {
+    label="keynest-core (статическая библиотека C++20, без зависимости от Qt)";
+    style="rounded"; color="#7b8794";
+    vault  [label="vault\nVaultHeader (KNV1), VaultStorage,\nBackupManager, атомарная запись"];
+    crypto [label="crypto\nSecureBuffer, Argon2id,\nXChaCha20-Poly1305, KeyFileHasher" fillcolor="#fff6dd"];
+    model  [label="model\nVault, Entry, Folder, Trash,\nSearchIndex, PasswordHistory"];
+    gen    [label="generator\nPasswordGenerator, EFF Wordlist,\nStrengthEvaluator"];
+    audit  [label="audit\nSecurityAuditor, Domain2FaCatalog,\nHibpMatcher"];
+    totp   [label="totp\nBase32, OtpAuthParser,\nTotpCalculator (RFC 6238)"];
+    xfer   [label="transfer\nBrowserCsvImporter, VaultExporter"];
+    log    [label="logging\nRotatingFileLogger (3x1 МБ)"];
+  }
+
+  cli [label="examples/list-entries\nконсольная утилита (REQ-REUSE-001)" style="dashed,filled"];
+
+  dialogs -> ctrl;
+  ctrl -> clip;
+  ctrl -> watch;
+  ctrl -> hibp;
+  ctrl -> pdf;
+  ctrl -> vault;
+  ctrl -> model;
+  ctrl -> gen;
+  ctrl -> audit;
+  ctrl -> totp;
+  ctrl -> xfer;
+  ctrl -> log;
+  vault -> crypto;
+  vault -> model;
+  audit -> gen;
+  cli -> vault;
+}

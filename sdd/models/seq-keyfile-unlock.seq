@@ -1,0 +1,23 @@
+title: Разблокировка хранилища с ключевым файлом (REQ-FUNC-021, REQ-INT-003-2, ADR-0007)
+participant U: Пользователь
+participant UI: UnlockDialog (GUI)
+participant W: WorkerThread
+participant K: KeyFileHasher / KeyDeriver
+participant S: VaultStorage (.knv)
+
+U -> UI: Выбирает .knv, ключевой файл .key и вводит мастер-пароль
+UI -> W: startUnlock(vaultPath, masterPassword, keyfilePath)
+W -> S: readHeader(vaultPath)
+S --> W: KNV1 header (flags & FLAG_KEYFILE == 1)
+== Ключевой файл не указан или недоступен ==
+W --> UI: error(«Для этого хранилища требуется ключевой файл»)
+UI --> U: Подсветить поле «Ключевой файл»
+== Ключевой файл прочитан ==
+W -> K: kfHash = BLAKE2b_256(keyfileBytes, потоково 64 КБ)
+W -> K: composite = BLAKE2b_256(masterPassword || kfHash)
+W -> K: key = Argon2id(composite, salt, params) -> SecureBuffer
+W -> K: sodium_memzero(kfHash, composite, masterPassword)
+W -> S: decryptAndParseJson(key, nonce, AAD=header)
+S --> W: VaultSession (или ошибка AEAD)
+W --> UI: unlockSucceeded(VaultSession)
+UI --> U: Открыть MainWindow (в строке состояния: «2FA: ключевой файл»)

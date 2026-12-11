@@ -1,0 +1,23 @@
+title: Атомарное сохранение и ротация резервных копий (REQ-REL-001, REQ-FUNC-019, ADR-0005)
+participant UI: MainWindow
+participant W: WorkerThread
+participant B: BackupManager
+participant C: AeadCipher
+participant FS: Файловая система ОС
+
+UI -> W: saveVault(VaultSession)
+W -> B: createBackupIfEnabled(vaultPath, keepLimit=10)
+B -> FS: copy(vault.knv -> backup/vault_YYYYMMDD-HHMMSS.knv)
+B -> FS: Удалить копии сверх лимита (1..50)
+B --> W: Резервная копия готова
+W -> C: Новый случайный 192-бит nonce + шифрование JSON (AAD=header)
+C --> W: KNV1 bytes
+W -> FS: Записать во временный файл vault.knv.tmp
+W -> FS: fsync / FlushFileBuffers(vault.knv.tmp)
+== Сбой питания или обрыв процесса до замены ==
+FS --> W: Прежний файл vault.knv остаётся полностью целым
+== Штатное завершение ==
+W -> FS: Атомарная замена ReplaceFileW / rename(.tmp -> .knv)
+FS --> W: OK
+W --> UI: saved(timestamp)
+UI -> UI: Обновить строку состояния «Сохранено ЧЧ:ММ»

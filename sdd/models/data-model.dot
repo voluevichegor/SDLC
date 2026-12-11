@@ -1,0 +1,20 @@
+digraph datamodel {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans" bgcolor=white pad=0.3];
+  node  [fontname="DejaVu Sans" fontsize=10 shape=record style=filled fillcolor="#f5f7fa" color="#52606d"];
+  edge  [fontname="DejaVu Sans" fontsize=9 color="#52606d"];
+
+  header [label="{VaultHeader (KNV1 — AAD)|magic: char[4] = \"KNV1\"\lformat_version: uint16 = 1\lflags: uint16 (bit0=KEYFILE)\largon2_mem_kib: uint32\largon2_ops: uint32\lsalt: byte[16]\lnonce: byte[24]\l}" fillcolor="#dbe8f7"];
+  vault  [label="{Vault (JSON в UTF-8, AEAD)|schema_version: int\lcreated_at: ISO-8601\lkeyfile_sha256: string?\lsettings: VaultSettings\l}" fillcolor="#e6f4ea"];
+  settings [label="{VaultSettings|autolock_min: 1..30\llock_on_os_sleep: bool\lclipboard_sec: 10..120\lhibp_enabled: bool\lbackup_enabled: bool\lbackup_keep: 1..50\lgenerator_prefs: object\l}"];
+  folder [label="{Folder|id: UUID\lname: string\lsort_order: int\l}"];
+  entry  [label="{Entry|id: UUID\lkind: LOGIN \| NOTE\ltitle: string (req)\lusername: string\lpassword: string\lurl: string\ltotp_uri: string\lnotes: string\lfolder_id: UUID?\ltags: string[]\lfavorite: bool\lcreated_at: ISO-8601\lpassword_changed_at: ISO-8601\ltrashed_at: ISO-8601?\lignored_warnings: string[]\l}" fillcolor="#fff6dd"];
+  hist   [label="{PasswordHistoryItem (max 10)|password: string\lchanged_at: ISO-8601\l}"];
+
+  header -> vault [label="XChaCha20-Poly1305"];
+  vault -> settings [label="1 : 1"];
+  vault -> folder [label="1 : 0..*"];
+  vault -> entry [label="1 : 0..*"];
+  folder -> entry [label="0..1 : 0..*"];
+  entry -> hist [label="1 : 0..10"];
+}
