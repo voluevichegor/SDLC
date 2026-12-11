@@ -1,0 +1,27 @@
+name: build
+
+on:
+  push:
+    branches: [main, lab5]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S project -B project/build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build keynest-core, CLI and tests
+        run: cmake --build project/build --config Release
+
+      - name: Run unit tests (CTest)
+        run: ctest --test-dir project/build -C Release --output-on-failure
