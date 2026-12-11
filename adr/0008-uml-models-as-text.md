@@ -60,4 +60,4 @@ informed: Заказчик, преподаватель Внук О.М., напа
 
 ## Дополнительная информация
 
-Связанные артефакты: [uml/README.md](../uml/README.md), [uml/glossary.md](../uml/glossary.md), [uml/supplementary-specification.md](../uml/supplementary-specification.md), [uml/use-cases.md](../uml/use-cases.md), [sdd/sdd.md](../sdd/sdd.md) (версия 0.4, представления `001-context`, `006-interaction`, `007-algorithm`, `008-state`).
+Связанные артефакты: [uml/README.md](../uml/README.md), [uml/glossary.md](../uml/glossary.md), [uml/supplementary-specification.md](../uml/supplementary-specification.md), [uml/use-cases.md](../uml/use-cases.md), [sdd/sdd.md](../sdd/sdd.md) (версия 0.5, представления `001-context`, `006-interaction`, `007-algorithm`, `008-state`). Подход хранения моделей в draw.io XML с воспроизводимым экспортом PNG/PDF продолжен для статической структуры в [ADR-0009](0009-uml-static-models-drawio.md).
