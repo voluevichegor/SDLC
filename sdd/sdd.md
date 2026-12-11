@@ -2,13 +2,13 @@
 
 Для KeyNest — настольного менеджера паролей
 
-Версия 0.4
+Версия 0.5
 
 Подготовил Волуевич Е.А., гр. 434701
 
 БГУИР, факультет компьютерных систем и сетей, кафедра ЭВМ
 
-2026-11-28
+2026-12-03
 
 ## Оглавление
 
@@ -38,6 +38,7 @@
 | Волуевич Е.А. | 2026-11-14 | Первый раунд обсуждения с Заказчиком: приоритеты `SYS-F-05` (10), `SYS-F-08` (20), `SYS-F-10` (50); упрощения оценки стойкости, справочника 2FA, просмотра резервных копий, CSV-парсера и системных тем Qt 6 | 0.2 |
 | Волуевич Е.А. | 2026-11-16 | Второй раунд: `SYS-F-10` «English UI localization» перенесено после 1.0; добавлены `SYS-F-12` «Keyfile two-factor vault unlock» и `SYS-F-13` «Printable Emergency Kit (PDF)»; обновлён формат `KNV1` (`FLAG_KEYFILE`), `ADR-0007`, согласованный план v3 | 0.3 |
 | Волуевич Е.А. | 2026-11-28 | ЛР №5: добавлена модель динамического поведения UML (`uml/`): диаграммы прецедентов (`UC01…UC18`), активности, состояний и последовательности (`UC02`) в представления `001-context`, `006-interaction`, `007-algorithm`, `008-state`; добавлен `ADR-0008`; устранены 2 пробела модели данных (`AppProfileState` для сохранения счётчика задержки и `last_hibp_check_at` / `AuditState`) | 0.4 |
+| Волуевич Е.А. | 2026-12-03 | ЛР №6: добавлена модель статической структуры UML подсистемы разблокировки (`UC02`): представления `013-class-unlock` (диаграмма классов), `014-component-unlock` (диаграмма компонентов) и `015-deployment-unlock` (диаграмма развёртывания); добавлен `ADR-0009`, обновлены `ADR-0001…0005, 0008` и добавлен отчёт прогресса `plan/progress.md` | 0.5 |
 
 ---
 
@@ -83,16 +84,16 @@ SDD охватывает библиотеку ядра `keynest-core`, плат�
 | ISO/IEC/IEEE 42010:2011 Architecture description | ISO/IEC/IEEE, 2011 | Справочная | [docs/standards.md](../docs/standards.md) |
 | Шаблоны SDD и ADR | Кафедра ЭВМ БГУИР, 2026 | Нормативная | [sdd-template.md](sdd-template.md), [adr-template.md](../adr/adr-template.md) |
 | Спецификация требований KeyNest | Волуевич Е.А., 0.3 | Нормативная | [srs/srs.md](../srs/srs.md) |
-| Протоколы архитектурных решений ADR-0001…0008 | Волуевич Е.А. | Нормативная | [adr/](../adr/) |
-| План реализации и переписка с Заказчиком | Волуевич Е.А., v3 | Нормативная | [plan/plan.md](../plan/plan.md), [plan/correspondence.md](../plan/correspondence.md) |
-| UML-модель поведения (глоссарий, FURPS+, прецеденты, диаграммы) | Волуевич Е.А., 1.0 | Нормативная | [uml/glossary.md](../uml/glossary.md), [uml/supplementary-specification.md](../uml/supplementary-specification.md), [uml/use-cases.md](../uml/use-cases.md) |
+| Протоколы архитектурных решений ADR-0001…0009 | Волуевич Е.А. | Нормативная | [adr/](../adr/) |
+| План реализации, прогресс и переписка с Заказчиком | Волуевич Е.А., v3 | Нормативная | [plan/plan.md](../plan/plan.md), [plan/progress.md](../plan/progress.md), [plan/correspondence.md](../plan/correspondence.md) |
+| UML-модели поведения и статической структуры | Волуевич Е.А., 1.1 | Нормативная | [uml/README.md](../uml/README.md), [uml/glossary.md](../uml/glossary.md), [uml/supplementary-specification.md](../uml/supplementary-specification.md), [uml/use-cases.md](../uml/use-cases.md) |
 | Документация libsodium | libsodium, 1.0.20 | Нормативная | <https://doc.libsodium.org/> |
 | Документация Qt 6 Widgets / PrintSupport | The Qt Company, 6.5 LTS | Справочная | <https://doc.qt.io/qt-6/> |
 | Pwned Passwords API v3 | Have I Been Pwned | Нормативная | <https://haveibeenpwned.com/API/v3#PwnedPasswords> |
 
 ### 1.5 Обзор документа {#15-document-overview}
 
-Раздел 2 фиксирует интересы стейкхолдеров, выбранные архитектурные точки зрения и полный перечень функциональных и нефункциональных системных требований с приоритетами и оценками. Раздел 3 содержит двенадцать проектных представлений `001`–`012` со ссылками на требования SRS и решения раздела 4. Раздел 4 сводит архитектурные решения со ссылками на полные файлы `adr/0001`–`0007`. Раздел 5 содержит каталог диаграмм и матрицу трассируемости. Все системные требования, представления и решения разделены горизонтальными линиями `---`. Диаграммы строятся из моделей `sdd/models/` скриптом [tools/diagrams.py](tools/diagrams.py).
+Раздел 2 фиксирует интересы стейкхолдеров, выбранные архитектурные точки зрения и полный перечень функциональных и нефункциональных системных требований с приоритетами и оценками. Раздел 3 содержит пятнадцать проектных представлений `001`–`015` (включая детализацию статической структуры подсистемы разблокировки `013`–`015` версии 0.5) со ссылками на требования SRS и решения раздела 4. Раздел 4 сводит архитектурные решения со ссылками на полные файлы `adr/0001`–`0009`. Раздел 5 содержит каталог диаграмм и матрицу трассируемости. Все системные требования, представления и решения разделены горизонтальными линиями `---`. Диаграммы строятся скриптами [tools/diagrams.py](tools/diagrams.py), [uml/tools/uml.py](../uml/tools/uml.py) и [uml/tools/uml_static.py](../uml/tools/uml_static.py).
 
 ---
 
@@ -110,7 +111,7 @@ SDD охватывает библиотеку ядра `keynest-core`, плат�
 
 ### 2.2 Выбранные точки зрения {#22-selected-viewpoints}
 
-Из пятнадцати точек зрения шаблона выбраны двенадцать. Не выделяются в отдельные представления: **Physical** (локальный ПК пользователя без серверной топологии — охвачено в `011-deployment`), **Structure** и **Dependency** (внутренняя структура трёх таргетов CMake и зависимости модулей полностью раскрыты в `002-composition` и `003-logical`).
+Используются двенадцать базовых представлений системы в целом (`001`–`012`) и три детализированных статических UML-представления сквозной подсистемы разблокировки хранилища `UC02` (`013`–`015`), добавленные в версии 0.5 для прямой трассируемости к реализации C++20 (`project/core/`).
 
 | Точка зрения | Представление | Задачи | Язык |
 |--------------|---------------|--------|------|
@@ -126,6 +127,9 @@ SDD охватывает библиотеку ядра `keynest-core`, плат�
 | Patterns | `010-patterns` | Применённые шаблоны проектирования (RAII, Repository, Strategy, Bridge) | Таблица шаблонов |
 | Deployment | `011-deployment` | Поставка под Windows (NSIS/Portable) и Linux (AppImage), каталог профиля | Диаграмма развёртывания |
 | Resources | `012-resources` | Память Argon2id, защищённая ОЗУ `sodium_mlock`, диск и таймауты сети | Таблица распределения ресурсов |
+| Structure (Class) | `013-class-unlock` | Классы, интерфейсы, атрибуты, операции и связи подсистемы разблокировки `UC02` | Диаграмма классов UML 2.5 (draw.io XML) |
+| Composition (Detail) | `014-component-unlock` | Компоненты, порты, контракты *ball-and-socket* и внешние зависимости `UC02` | Диаграмма компонентов UML 2.5 (draw.io XML) |
+| Physical / Deployment | `015-deployment-unlock` | Узел рабочей станции, физические артефакты `.knv`/`.key`/библиотеки и `«manifest»` | Диаграмма развёртывания UML 2.5 (draw.io XML) |
 
 ### 2.3 Системные требования и приоритеты {#23-system-requirements}
 
@@ -538,6 +542,48 @@ SDD охватывает библиотеку ядра `keynest-core`, плат�
 
 ---
 
+### 013-class-unlock — Диаграмма классов подсистемы разблокировки {#view-013-class-unlock}
+
+- **Точка зрения:** Structure (Logical Class Structure)
+- **Требования:** REQ-FUNC-002, REQ-FUNC-021, REQ-INT-003-2, REQ-SEC-001, REQ-SEC-003, REQ-SEC-006, REQ-REL-001, REQ-REL-002, REQ-OBS-001, REQ-MAINT-001
+- **Решения:** ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005, ADR-0007, ADR-0009
+
+Представление детализирует статическую объектно-ориентированную структуру сквозной подсистемы разблокировки хранилища (`UC02`) в соответствии с реальным C++20-кодом `project/core/`. Внешние классы библиотек (`Qt6::QDialog`, `libsodium::CryptoBindings`) и абстрактные интерфейсы инверсии зависимостей (`ICryptoProvider`, `IVaultRepository`, `IProfileStore`) выделены голубым цветом, а прикладные классы KeyNest — белым. Центральный оркестратор `keynest::UnlockService` агрегирует интерфейсы криптографии, файлового хранилища, персистентного профиля задержек и ротируемого журнала, используя `VaultHeader`, `BackoffPolicy` и RAII-обёртку `SecureBuffer`.
+
+![Диаграмма классов подсистемы разблокировки KeyNest](../uml/images/Приложение_А_Диаграмма_классов.png)
+
+Рисунок 3.9 — Диаграмма классов подсистемы разблокировки хранилища (`013-class-unlock`, модель: [uml/Приложение_А_Диаграмма_классов.drawio](../uml/Приложение_А_Диаграмма_классов.drawio))
+
+---
+
+### 014-component-unlock — Диаграмма компонентов подсистемы разблокировки {#view-014-component-unlock}
+
+- **Точка зрения:** Composition (Component Structure)
+- **Требования:** CON-2, REQ-MAINT-001, REQ-REUSE-001, REQ-SEC-001, REQ-SEC-006, REQ-OBS-001
+- **Решения:** ADR-0001, ADR-0002, ADR-0004, ADR-0005, ADR-0009
+
+Диаграмма компонентов уточняет модульное представление `002-composition` до уровня портов и интерфейсных контрактов сборки (*ball-and-socket*) внутри UML-рамки `Разблокировка хранилища KeyNest`. Графический интерфейс `UnlockDialog` (`keynest-gui`) и консольная утилита `list_entries` переиспользуют компонент `UnlockService` через общий интерфейс `IUnlockService`, подтверждая независимость ядра от Qt 6 (`ADR-0001`). Ядро делегирует криптографию, работу с файлами `.knv`/`.key`/`backup/`, состояние задержек и журналирование компонентам `CryptoEngine`, `VaultStorage`, `ProfileBackoffStore` и `AuditLogger` по контрактам `ICryptoProvider`, `IVaultRepository`, `IProfileStore` и `IAuditLogger`.
+
+![Диаграмма компонентов подсистемы разблокировки KeyNest](../uml/images/Приложение_Б_Диаграмма_компонентов.png)
+
+Рисунок 3.10 — Диаграмма компонентов подсистемы разблокировки хранилища (`014-component-unlock`, модель: [uml/Приложение_Б_Диаграмма_компонентов.drawio](../uml/Приложение_Б_Диаграмма_компонентов.drawio))
+
+---
+
+### 015-deployment-unlock — Диаграмма развёртывания подсистемы разблокировки {#view-015-deployment-unlock}
+
+- **Точка зрения:** Deployment (Physical Packaging & Manifestation)
+- **Требования:** CON-1, CON-4, REQ-INST-001, REQ-BUILD-001, REQ-COMP-001, REQ-REL-002
+- **Решения:** ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005, ADR-0009
+
+Диаграмма развёртывания раскрывает физическое размещение файлов и библиотек на узле `«device» Рабочая станция пользователя` (Windows 10/11 x64 / Ubuntu 22.04–24.04 x64) и их отображение (`«manifest»`) на исполняемые компоненты `VaultStorageAndAudit`, `KeyNestCoreEngine` и `UnlockUiApp`. Пользовательский контейнер `keynest-user-data` (`vault/personal.knv`, `personal.key`, `backup/`, `profile/profile_state.ini`, `keynest.log`) полностью отделён от поставочного пакета `KeyNest-1.0-bundle` (`bin/` и `lib/` с динамическими `Qt6Widgets` и `libsodium`), что обеспечивает сохранность хранилища при переустановке или удалении приложения (`REQ-INST-001`).
+
+![Диаграмма развёртывания подсистемы разблокировки KeyNest](../uml/images/Приложение_В_Диаграмма_развертывания.png)
+
+Рисунок 3.11 — Диаграмма развёртывания подсистемы разблокировки хранилища (`015-deployment-unlock`, модель: [uml/Приложение_В_Диаграмма_развертывания.drawio](../uml/Приложение_В_Диаграмма_развертывания.drawio))
+
+---
+
 ## 4. Решения {#4-decisions}
 
 Полные протоколы архитектурных решений в формате MADR размещены в каталоге [adr/](../adr/).
@@ -576,6 +622,10 @@ SDD охватывает библиотеку ядра `keynest-core`, плат�
 
 ---
 
+- **ADR-0009:** [Модели статической структуры UML (классы, компоненты, развёртывание) в draw.io XML со сквозной привязкой к C++20-коду](../adr/0009-uml-static-models-drawio.md) — **accepted** (03.12.2026). Единый генератор `uml/tools/uml_static.py`, цветовая кодировка внешних библиотек/интерфейсов и соответствие 1-к-1 заголовочным файлам `project/core/include/keynest/`.
+
+---
+
 ## 5. Приложения {#5-appendixes}
 
 ### Приложение А. Перечень диаграмм SDD
@@ -592,22 +642,25 @@ SDD охватывает библиотеку ядра `keynest-core`, плат�
 | 3.6 Аудит безопасности HIBP | [images/seq-hibp-audit.png](images/seq-hibp-audit.png) | `models/seq-hibp-audit.seq` | `006-interaction` |
 | 3.7 Состояния сессии хранилища | [images/vault-states.png](images/vault-states.png) | `models/vault-states.dot` | `008-state` |
 | 3.8 Развёртывание и поставка | [images/deployment.png](images/deployment.png) | `models/deployment.dot` | `011-deployment` |
+| 3.9 Диаграмма классов разблокировки | [../uml/images/Приложение_А_Диаграмма_классов.png](../uml/images/Приложение_А_Диаграмма_классов.png) | `uml/Приложение_А_Диаграмма_классов.drawio` | `013-class-unlock` |
+| 3.10 Диаграмма компонентов разблокировки | [../uml/images/Приложение_Б_Диаграмма_компонентов.png](../uml/images/Приложение_Б_Диаграмма_компонентов.png) | `uml/Приложение_Б_Диаграмма_компонентов.drawio` | `014-component-unlock` |
+| 3.11 Диаграмма развёртывания разблокировки | [../uml/images/Приложение_В_Диаграмма_развертывания.png](../uml/images/Приложение_В_Диаграмма_развертывания.png) | `uml/Приложение_В_Диаграмма_развертывания.drawio` | `015-deployment-unlock` |
 | Доп. Разблокировка (базовая) | [images/seq-unlock.png](images/seq-unlock.png) | `models/seq-unlock.seq` | `006-interaction` |
 
 ### Приложение Б. Матрица трассируемости (SRS → SYS → SDD → ADR)
 
 | Требования SRS | Системное требование | Представления SDD | ADR |
 |----------------|----------------------|-------------------|-----|
-| REQ-BUILD-001, REQ-MAINT-001, REQ-REUSE-001, REQ-CM-001 | SYS-F-00, SYS-NF-06 | `002-composition`, `011-deployment` | ADR-0001, ADR-0002 |
-| REQ-INT-003-2, REQ-FUNC-001-2, 002, 003-2, 016; REQ-SEC-001…004, 006; REQ-REL-001; REQ-POC-001 | SYS-F-01, SYS-NF-02, SYS-NF-03 | `003-logical`, `004-information`, `006-interaction`, `007-algorithm`, `008-state` | ADR-0003, ADR-0004, ADR-0005 |
+| REQ-BUILD-001, REQ-MAINT-001, REQ-REUSE-001, REQ-CM-001 | SYS-F-00, SYS-NF-06 | `002-composition`, `011-deployment`, `014-component-unlock`, `015-deployment-unlock` | ADR-0001, ADR-0002, ADR-0009 |
+| REQ-INT-003-2, REQ-FUNC-001-2, 002, 003-2, 016; REQ-SEC-001…004, 006; REQ-REL-001; REQ-POC-001 | SYS-F-01, SYS-NF-02, SYS-NF-03 | `003-logical`, `004-information`, `006-interaction`, `007-algorithm`, `008-state`, `013-class-unlock`, `014-component-unlock`, `015-deployment-unlock` | ADR-0003, ADR-0004, ADR-0005, ADR-0008, ADR-0009 |
 | REQ-FUNC-004-2, 005-2, 006, 007, 009, 010 | SYS-F-02 | `002-composition`, `003-logical`, `004-information`, `010-patterns` | ADR-0001, ADR-0002 |
 | REQ-INT-002, REQ-FUNC-008; REQ-SEC-005, 007 | SYS-F-03, SYS-NF-02 | `002-composition`, `005-interface`, `009-concurrency`, `010-patterns` | ADR-0006 |
 | REQ-FUNC-011, 012 | SYS-F-04 | `003-logical`, `007-algorithm` | ADR-0004 |
 | REQ-INT-001, REQ-FUNC-013-2; REQ-COMP-002 | SYS-F-05, SYS-NF-04, SYS-NF-07 | `001-context`, `005-interface`, `006-interaction`, `007-algorithm`, `009-concurrency` | ADR-0001 |
 | REQ-FUNC-014; REQ-COMP-003 | SYS-F-06, SYS-NF-07 | `003-logical`, `007-algorithm`, `009-concurrency` | ADR-0004 |
-| REQ-FUNC-015, 019; REQ-REL-002 | SYS-F-07, SYS-NF-03 | `004-information`, `006-interaction`, `008-state` | ADR-0005 |
+| REQ-FUNC-015, 019; REQ-REL-002 | SYS-F-07, SYS-NF-03 | `004-information`, `006-interaction`, `008-state`, `013-class-unlock`, `015-deployment-unlock` | ADR-0005, ADR-0009 |
 | REQ-FUNC-017, 018 | SYS-F-08 | `003-logical`, `005-interface`, `010-patterns` | ADR-0001 |
 | REQ-FUNC-020-2 | SYS-F-09 | `004-information` | ADR-0002 |
-| REQ-PERF-001, 002; REQ-SEC-008; REQ-AVAIL-001; REQ-OBS-001; REQ-COMP-001; REQ-INST-001; REQ-PORT-001; REQ-COST-001 | SYS-F-11, SYS-NF-01, 04, 05, 06, 07 | `009-concurrency`, `011-deployment`, `012-resources` | ADR-0001, ADR-0002, ADR-0006 |
-| REQ-FUNC-021, REQ-INT-003-2 | SYS-F-12, SYS-NF-02 | `001-context`, `004-information`, `006-interaction`, `007-algorithm` | ADR-0003, ADR-0007 |
+| REQ-PERF-001, 002; REQ-SEC-008; REQ-AVAIL-001; REQ-OBS-001; REQ-COMP-001; REQ-INST-001; REQ-PORT-001; REQ-COST-001 | SYS-F-11, SYS-NF-01, 04, 05, 06, 07 | `009-concurrency`, `011-deployment`, `012-resources`, `015-deployment-unlock` | ADR-0001, ADR-0002, ADR-0006, ADR-0009 |
+| REQ-FUNC-021, REQ-INT-003-2 | SYS-F-12, SYS-NF-02 | `001-context`, `004-information`, `006-interaction`, `007-algorithm`, `013-class-unlock`, `015-deployment-unlock` | ADR-0003, ADR-0007, ADR-0009 |
 | REQ-FUNC-022 | SYS-F-13, SYS-NF-02 | `002-composition`, `005-interface` | ADR-0002, ADR-0007 |

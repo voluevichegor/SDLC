@@ -62,4 +62,6 @@ informed: Преподаватель Внук О.М.
 
 ## Дополнительная информация
 
-Связанные требования: CON-1, CON-2, REQ-PERF-001, REQ-PERF-002, REQ-SEC-003, REQ-COMP-001. Представления SDD: `002-composition`, `011-deployment`.
+Связанные требования: CON-1, CON-2, REQ-PERF-001, REQ-PERF-002, REQ-SEC-003, REQ-COMP-001. Представления SDD: `002-composition`, `011-deployment`, `013-class-unlock`, `014-component-unlock`, `015-deployment-unlock`.
+
+**Статическая структура (ЛР №6, ADR-0009):** зависимость от `Qt 6 Widgets` отражена на [диаграмме классов](../uml/images/Приложение_А_Диаграмма_классов.png) (наследование `keynest::gui::UnlockDialog` от внешнего класса `Qt6::QDialog`), [диаграмме компонентов](../uml/images/Приложение_Б_Диаграмма_компонентов.png) (зависимость `UnlockDialog ..> Qt 6 Widgets`) и [диаграмме развёртывания](../uml/images/Приложение_В_Диаграмма_развертывания.png) (динамическая библиотека `Qt6Widgets.dll / libQt6Widgets.so` в `KeyNest-1.0-bundle/lib/`).

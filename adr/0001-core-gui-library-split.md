@@ -63,4 +63,6 @@ KeyNest — настольный менеджер паролей на C++20 и Q
 
 ## Дополнительная информация
 
-Связанные требования: CON-2, REQ-MAINT-001, REQ-REUSE-001, REQ-BUILD-001. Представления SDD: `002-composition`, `003-logical`.
+Связанные требования: CON-2, REQ-MAINT-001, REQ-REUSE-001, REQ-BUILD-001. Представления SDD: `002-composition`, `003-logical`, `013-class-unlock`, `014-component-unlock`, `015-deployment-unlock`.
+
+**Статическая структура (ЛР №6, ADR-0009):** разделение ядра и GUI закреплено на [диаграмме компонентов](../uml/images/Приложение_Б_Диаграмма_компонентов.png) (оба клиента — `UnlockDialog` и CLI `list_entries` — подключаются к `UnlockService` через контракт `IUnlockService`) и на [диаграмме развёртывания](../uml/images/Приложение_В_Диаграмма_развертывания.png) (статическая библиотека `keynest_core.lib` в `lib/` и исполняемые модули в `bin/`).

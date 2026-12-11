@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T10:00:00.000Z" version="24.7.17">
+  <diagram id="keynest-uml" name="Диаграмма компонентов — Разблокировка хранилища KeyNest">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2040" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="cmp Разблокировка хранилища KeyNest" style="shape=umlFrame;whiteSpace=wrap;html=1;width=440;height=40;strokeColor=#1e2228;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="36" y="36" width="1968" height="1108" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;UnlockDialog&lt;/b&gt;&lt;br/&gt;«keynest-gui»" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;align=center;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=13;" vertex="1" parent="2">
+          <mxGeometry x="59" y="109" width="315" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;Qt 6 Widgets&lt;/b&gt;&lt;br/&gt;«external library»" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;align=center;fillColor=#dbe8f7;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=13;" vertex="1" parent="2">
+          <mxGeometry x="59" y="384" width="315" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;list_entries&lt;/b&gt;&lt;br/&gt;«CLI-утилита»" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;align=center;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=13;" vertex="1" parent="2">
+          <mxGeometry x="59" y="694" width="315" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;UnlockService&lt;/b&gt;&lt;br/&gt;«keynest-core»" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;align=center;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=13;" vertex="1" parent="2">
+          <mxGeometry x="599" y="109" width="305" height="715" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="&lt;b&gt;CryptoEngine&lt;/b&gt;&lt;br/&gt;«keynest-core»" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;align=center;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=13;" vertex="1" parent="2">
+          <mxGeometry x="1149" y="109" width="300" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;VaultStorage&lt;/b&gt;&lt;br/&gt;«keynest-core»" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;align=center;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=13;" vertex="1" parent="2">
+          <mxGeometry x="1149" y="304" width="300" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="&lt;b&gt;ProfileBackoffStore&lt;/b&gt;&lt;br/&gt;«keynest-core»" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;align=center;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=13;" vertex="1" parent="2">
+          <mxGeometry x="1149" y="499" width="300" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="&lt;b&gt;AuditLogger&lt;/b&gt;&lt;br/&gt;«keynest-core»" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;align=center;fillColor=#ffffff;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=13;" vertex="1" parent="2">
+          <mxGeometry x="1149" y="694" width="300" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="&lt;b&gt;libsodium 1.0.20&lt;/b&gt;&lt;br/&gt;«external library»" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;align=center;fillColor=#dbe8f7;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=13;" vertex="1" parent="2">
+          <mxGeometry x="1619" y="109" width="295" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="&lt;b&gt;Файлы хранилища&lt;/b&gt;&lt;br/&gt;.knv / .key / backup/" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;align=center;fillColor=#dbe8f7;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=13;" vertex="1" parent="2">
+          <mxGeometry x="1619" y="304" width="295" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;Профиль ОС&lt;/b&gt;&lt;br/&gt;profile_state.ini" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;align=center;fillColor=#dbe8f7;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=13;" vertex="1" parent="2">
+          <mxGeometry x="1619" y="499" width="295" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="&lt;b&gt;Журнал событий&lt;/b&gt;&lt;br/&gt;keynest.log (3×1 МБ)" style="shape=module;jettyWidth=8;jettyHeight=4;html=1;whiteSpace=wrap;align=center;fillColor=#dbe8f7;strokeColor=#1e2228;fontFamily=Segoe UI;fontSize=13;" vertex="1" parent="2">
+          <mxGeometry x="1619" y="694" width="295" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="IUnlockService" style="endArrow=none;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="3" target="6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="IUnlockService" style="endArrow=none;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="5" target="6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="«use»" style="endArrow=open;dashed=1;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="3" target="4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="ICryptoProvider" style="endArrow=none;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="6" target="7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="IVaultRepository" style="endArrow=none;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="6" target="8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="IProfileStore" style="endArrow=none;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="6" target="9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="IAuditLogger" style="endArrow=none;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="6" target="10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="«use»" style="endArrow=open;dashed=1;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="7" target="11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="«read/write»" style="endArrow=open;dashed=1;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="8" target="12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="«read/write»" style="endArrow=open;dashed=1;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="9" target="13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="«append»" style="endArrow=open;dashed=1;html=1;strokeColor=#1e2228;" edge="1" parent="2" source="10" target="14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

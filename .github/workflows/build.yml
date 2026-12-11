@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [main, lab5]
+    branches: [main, lab5, lab6]
   pull_request:
     branches: [main]
 
