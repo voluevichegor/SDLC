@@ -63,4 +63,4 @@ informed: Преподаватель Внук О.М.
 
 ## Дополнительная информация
 
-Связанные требования: CON-3, REQ-SEC-001, REQ-SEC-002, REQ-SEC-003, REQ-FUNC-011, REQ-POC-001. Представления SDD: `002-composition`, `007-algorithm`.
+Связанные требования: CON-3, REQ-SEC-001, REQ-SEC-002, REQ-SEC-003, REQ-FUNC-011, REQ-POC-001. Представления SDD: `002-composition`, `007-algorithm`. Отражено на диаграммах поведения UML (ЛР №5): [диаграмма прецедентов](../uml/images/use-cases.png) (`UC12`), [диаграмма активности](../uml/images/activity-unlock.png), [диаграмма состояний](../uml/images/state-unlock-session.png) и [диаграмма последовательности](../uml/images/sequence-unlock.png) (этап 1 — выработка ключа Argon2id, проверка тега Poly1305 и затирание памяти).

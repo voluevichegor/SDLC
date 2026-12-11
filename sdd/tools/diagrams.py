@@ -327,14 +327,24 @@ def render_data_model_png(out):
         "nonce: byte[24]",
     ], header_bg=BLUE_BG, header_outline=BLUE)
 
+    draw_record(d, 30, 295, 265, "AppProfileState (профиль ОС)", [
+        "recent_paths: string[0..5]",
+        "failed_attempts: int (SEC-006)",
+        "locked_until: ISO-8601?",
+        "window_geometry: bytes",
+        "(без паролей и ключей)",
+    ], header_bg=CARD_BG, header_outline=BORDER)
+
     draw_record(d, 370, 70, 255, "Vault (JSON UTF-8, AEAD)", [
         "schema_version: int",
         "created_at: ISO-8601",
         "keyfile_sha256: string?",
+        "last_hibp_check_at: ISO-8601?",
+        "audit_state: enum (4 сост.)",
         "settings: VaultSettings",
     ], header_bg=GREEN_BG, header_outline=GREEN)
 
-    draw_record(d, 370, 265, 255, "VaultSettings", [
+    draw_record(d, 370, 275, 255, "VaultSettings", [
         "autolock_min: 1..30",
         "lock_on_os_sleep: bool",
         "clipboard_sec: 10..120",
@@ -370,7 +380,7 @@ def render_data_model_png(out):
     ], header_bg=CARD_BG, header_outline=BORDER)
 
     draw_arrow(d, 295, 130, 370, 130, "AEAD", label_dy=-14)
-    draw_arrow(d, 497, 194, 497, 265, "1 : 1", label_dx=26, label_dy=0)
+    draw_arrow(d, 497, 234, 497, 275, "1 : 1", label_dx=26, label_dy=0)
     draw_arrow(d, 625, 115, 690, 115, "1 : 0..*", label_dy=-14)
     draw_arrow(d, 625, 165, 690, 270, "1 : 0..*", label_dx=-16, label_dy=-12)
     draw_arrow(d, 800, 174, 800, 200, "0..1", label_dx=26, label_dy=0)

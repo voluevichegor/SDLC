@@ -64,4 +64,4 @@ informed: Преподаватель Внук О.М.
 
 ## Дополнительная информация
 
-Добавлено по итогам второго раунда переписки с Заказчиком (письма 5–9). Связанные требования: REQ-FUNC-021, REQ-FUNC-022, REQ-INT-003-2, REQ-SEC-002. Представления SDD: `001-context`, `004-information`, `006-interaction` (`seq-keyfile-unlock`), `007-algorithm`.
+Добавлено по итогам второго раунда переписки с Заказчиком (письма 5–9). Связанные требования: REQ-FUNC-021, REQ-FUNC-022, REQ-INT-003-2, REQ-SEC-002. Представления SDD: `001-context`, `004-information`, `006-interaction` (`seq-keyfile-unlock`), `007-algorithm`. Отражено на диаграммах поведения UML (ЛР №5): [диаграмма прецедентов](../uml/images/use-cases.png) (`UC11`, `UC13`), [диаграмма активности](../uml/images/activity-unlock.png) (проверка признака ключевого файла и потоковое хеширование) и [диаграмма последовательности](../uml/images/sequence-unlock.png) (этап 1).

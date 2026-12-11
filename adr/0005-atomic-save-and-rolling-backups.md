@@ -59,4 +59,4 @@ informed: Преподаватель Внук О.М.
 
 ## Дополнительная информация
 
-Связанные требования: BG-5, ASM-4, REQ-REL-001, REQ-REL-002, REQ-FUNC-019. Представления SDD: `006-interaction` (`seq-save-backup`), `008-state`.
+Связанные требования: BG-5, ASM-4, REQ-REL-001, REQ-REL-002, REQ-FUNC-019. Представления SDD: `006-interaction` (`seq-save-backup`), `008-state`. Отражено на диаграммах поведения UML (ЛР №5): [диаграмма прецедентов](../uml/images/use-cases.png) (`UC15`, `UC16`), [диаграмма активности](../uml/images/activity-unlock.png) (предложение резервной копии и автоочистка корзины), [диаграмма состояний](../uml/images/state-unlock-session.png) (`Предложение резервной копии`) и [диаграмма последовательности](../uml/images/sequence-unlock.png) (этап 2 — атомарное сохранение после очистки корзины).
