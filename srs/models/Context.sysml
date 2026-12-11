@@ -22,6 +22,9 @@ package KeyNestContext {
         part vaultFile : EncryptedFile {
             doc /* Файл хранилища *.knv */
         }
+        part keyFile : EncryptedFile {
+            doc /* Ключевой файл *.key (необязательно) */
+        }
         part backups : EncryptedFile {
             doc /* Резервные копии *.knv */
         }
@@ -43,6 +46,9 @@ package KeyNestContext {
         }
         connection storage connect keyNest to vaultFile {
             doc /* чтение и запись, данные зашифрованы */
+        }
+        connection keyfileRead connect keyNest to keyFile {
+            doc /* второй фактор разблокировки (BLAKE2b-256) */
         }
         connection backup connect keyNest to backups {
             doc /* копия при каждом сохранении */

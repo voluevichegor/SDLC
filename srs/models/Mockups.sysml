@@ -26,6 +26,11 @@ package KeyNestMockups {
                         attribute :>> text = "••••••••••••••••";
                         attribute :>> actions = ("Показать");
                     }
+                    part keyfile : TextField {
+                        attribute :>> label = "Ключевой файл (необязательно)";
+                        attribute :>> text = "E:\\Keys\\personal.key";
+                        attribute :>> actions = ("Обзор…");
+                    }
                     part buttons : Row {
                         part other : Button {
                             attribute :>> text = "Другой файл…";
@@ -65,6 +70,10 @@ package KeyNestMockups {
                     part warning : Label {
                         attribute :>> text = "Мастер-пароль невозможно восстановить — запишите его";
                         attribute :>> style = TextStyle::warning;
+                    }
+                    part ack : Checkbox {
+                        attribute :>> text = "Я понимаю, что мастер-пароль нельзя восстановить";
+                        attribute :>> checked = true;
                     }
                     part create : Button {
                         attribute :>> text = "Создать хранилище";
@@ -374,7 +383,7 @@ package KeyNestMockups {
                         attribute :>> cells = ("Overleaf", "Старый", "Не менялся 389 дней", "Сменить или скрыть");
                     }
                     part r5 : TableRow {
-                        attribute :>> cells = ("ИИС «БГУИР»", "Нет 2FA", "Сервис поддерживает 2FA, секрет не задан", "Добавить 2FA");
+                        attribute :>> cells = ("ИИС «БГУИР»", "Нет 2FA", "Сервис поддерживает 2FA, секрет не задан", "Добавить 2FA или скрыть");
                     }
                 }
             }
@@ -443,7 +452,7 @@ package KeyNestMockups {
                         }
                     }
                     part transfer : Panel {
-                        attribute :>> text = "Перенос данных";
+                        attribute :>> text = "Перенос данных и восстановление";
                         part buttons : Row {
                             part importButton : Button {
                                 attribute :>> text = "Импорт из CSV…";
@@ -451,21 +460,20 @@ package KeyNestMockups {
                             part exportButton : Button {
                                 attribute :>> text = "Экспорт…";
                             }
+                            part kitButton : Button {
+                                attribute :>> text = "Emergency Kit (PDF)…";
+                            }
                         }
                         part note : Label {
-                            attribute :>> text = "Экспорт в CSV не шифруется — потребуется мастер-пароль";
+                            attribute :>> text = "Экспорт в CSV не шифруется; в Emergency Kit мастер-пароль не записывается";
                             attribute :>> style = TextStyle::muted;
                         }
                     }
                 }
             }
             part buttons : Row {
-                part language : Select {
-                    attribute :>> text = "Язык: русский";
-                    attribute :>> weight = 2;
-                }
                 part gap : Column {
-                    attribute :>> weight = 2;
+                    attribute :>> weight = 4;
                 }
                 part cancel : Button {
                     attribute :>> text = "Отмена";

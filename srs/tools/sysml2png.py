@@ -131,8 +131,8 @@ def walk(node):
 # ----------------------------------------------------------------- мокапы
 
 def font(size, bold=False):
-    names = (["DejaVuSans-Bold.ttf", "arialbd.ttf"] if bold
-             else ["DejaVuSans.ttf", "arial.ttf"])
+    names = (["DejaVuSans-Bold.ttf", "segoeuib.ttf", "arialbd.ttf"] if bold
+             else ["DejaVuSans.ttf", "segoeui.ttf", "arial.ttf"])
     for n in names:
         try:
             return ImageFont.truetype(n, size)
@@ -259,8 +259,13 @@ def draw(d, node, x, y, w):
             right -= bw + 6
         d.text((x + 10, y + 10), fit(d, text, F, right - x - 16), font=F,
                fill=INK if text and t != "PasswordField" or t == "SpinBox" else MUTED)
-        if mark:
-            d.text((x + w - 24, y + 9), mark, font=F, fill=INK)
+        if mark == "▾":
+            mx, my = x + w - 18, y + 17
+            d.polygon([(mx - 4, my), (mx + 4, my), (mx, my + 5)], fill=INK)
+        elif mark == "⇅":
+            mx, my = x + w - 18, y + 19
+            d.polygon([(mx - 4, my - 3), (mx + 4, my - 3), (mx, my - 8)], fill=INK)
+            d.polygon([(mx - 4, my + 3), (mx + 4, my + 3), (mx, my + 8)], fill=INK)
     elif t == "Slider":
         d.text((x, y), a.get("label", ""), font=FS, fill=INK)
         lo, hi, v = int(a.get("min", 0)), int(a.get("max", 100)), int(a.get("value", 0))
@@ -309,7 +314,19 @@ def draw(d, node, x, y, w):
             if sel[i]:
                 d.rectangle([x + 1, ry + 1, x + w - 1, ry + 35], fill=SELECT)
             for cell, cw in zip(row, cws):
-                d.text((cx + 8, ry + 10), fit(d, cell, FB if i == 0 else FS, cw - 14),
+                tx = cx + 8
+                if cell.startswith("★ "):
+                    import math
+                    scx, scy = tx + 6, ry + 18
+                    pts = []
+                    for k in range(10):
+                        ang = math.radians(-90 + k * 36)
+                        rad = 6 if k % 2 == 0 else 2.6
+                        pts.append((scx + rad * math.cos(ang), scy + rad * math.sin(ang)))
+                    d.polygon(pts, fill=MID)
+                    cell = cell[2:]
+                    tx += 16
+                d.text((tx, ry + 10), fit(d, cell, FB if i == 0 else FS, cw - (tx - cx) - 6),
                        font=FB if i == 0 else FS, fill=INK)
                 cx += cw
             d.line([x, ry + 36, x + w, ry + 36], fill=LINE)
@@ -332,10 +349,16 @@ def render_screen(node, path):
     d.rounded_rectangle([12, 9, 30, 27], 4, fill=ACCENT)                 # значок приложения
     d.text((17, 9), "K", font=FB, fill="white")
     d.text((42, 9), a.get("title", ""), font=F, fill=INK)
-    buttons = ("✕",) if a.get("modal") == "true" else ("—", "☐", "✕")
+    buttons = ("close",) if a.get("modal") == "true" else ("min", "max", "close")
     for i, b in enumerate(reversed(buttons)):
-        bx = width - 46 * (i + 1)
-        d.text((bx + 16, 8), b, font=F, fill=INK)
+        cx, cy = width - 46 * (i + 1) + 23, 18
+        if b == "min":
+            d.line([cx - 5, cy, cx + 5, cy], fill=INK, width=2)
+        elif b == "max":
+            d.rectangle([cx - 5, cy - 5, cx + 5, cy + 5], outline=INK, width=2)
+        elif b == "close":
+            d.line([cx - 5, cy - 5, cx + 5, cy + 5], fill=INK, width=2)
+            d.line([cx - 5, cy + 5, cx + 5, cy - 5], fill=INK, width=2)
     kids = node.parts()
     y = chrome
     if kids and kids[0].type() == "MenuBar":     # меню — во всю ширину окна
