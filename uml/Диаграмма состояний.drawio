@@ -1,0 +1,55 @@
+<mxfile host="Electron" agent="draw.io">
+  <diagram name="Диаграмма состояний" id="st-unlock-1">
+    <mxGraphModel dx="1600" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="680">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s_prep" value="Подготовка окна разблокировки" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="160" y="81" width="210" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="s_wait" value="Ожидание ввода мастер-пароля" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="635" y="81" width="220" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="s_check" value="Проверка заголовка и расшифровка файла" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="905" y="299" width="230" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="s_backup" value="Предложение резервной копии" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="402" y="299" width="225" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="s_active" value="Активный сеанс хранилища" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="577" y="514" width="225" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="s_delay" value="Вход временно ограничен (2..30 с)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="980" y="514" width="230" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="s_close" value="Завершение сеанса и затирание памяти" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="155" y="514" width="220" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="se1" value="[форма готова]" style="html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="s_prep" target="s_wait">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2" value="[введены пароль и файл]" style="html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="s_wait" target="s_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3" value="[неверный пароль, ошибок &lt; 3]" style="html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="s_check" target="s_wait">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se4" value="[ошибок &gt;= 3]" style="html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="s_check" target="s_delay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se5" value="[файл повреждён]" style="html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="s_check" target="s_backup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se6" value="[открыть копию]" style="html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="s_backup" target="s_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se7" value="[данные расшифрованы]" style="html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="s_check" target="s_active">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se8" value="[блокировка / таймер / сон ОС]" style="html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="s_active" target="s_close">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

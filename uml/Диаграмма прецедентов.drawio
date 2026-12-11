@@ -1,0 +1,169 @@
+<mxfile host="Electron" agent="draw.io">
+  <diagram name="Диаграмма прецедентов" id="uc-keynest-1">
+    <mxGraphModel dx="1620" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="1080">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="Настольный менеджер паролей KeyNest" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="290" y="36" width="1110" height="1008" as="geometry" />
+        </mxCell>
+        <mxCell id="act_user" value="Пользователь" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="107" y="302" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="act_os" value="Операционная система" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="107" y="612" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="act_timer" value="Системный таймер" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="107" y="822" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="act_hibp" value="Have I Been Pwned API" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="1497" y="917" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="uc01" value="Создание хранилища" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="77" width="350" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc02" value="Разблокировка хранилища" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="163" width="350" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc03" value="Блокировка хранилища" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="249" width="350" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc04" value="Ведение записей, папок и корзины" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="335" width="350" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc05" value="Поиск и копирование секретов" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="421" width="350" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc06" value="Генерация паролей и оценка стойкости" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="507" width="350" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc07" value="Проведение аудита безопасности" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="593" width="350" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc08" value="Просмотр кодов 2FA (TOTP)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="679" width="350" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc09" value="Импорт и экспорт данных" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="765" width="350" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc10" value="Настройка параметров и смена пароля" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="851" width="350" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc11" value="Формирование карточки Emergency Kit" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="937" width="350" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc12" value="Проверка ключа и целостности KNV1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="992" y="119" width="365" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc13" value="Подключение ключевого файла" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="992" y="239" width="365" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc14" value="Задержка при неудачных попытках" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="992" y="359" width="365" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc15" value="Восстановление из резервной копии" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="992" y="479" width="365" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc16" value="Атомарное сохранение и резервная копия" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="992" y="629" width="365" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc17" value="Запись события в журнал" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="992" y="774" width="365" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc18" value="k-анонимная проверка утечек HIBP" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="992" y="924" width="365" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_user" target="uc01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_user" target="uc02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_user" target="uc03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_user" target="uc04">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_user" target="uc05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_user" target="uc06">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_user" target="uc07">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_user" target="uc08">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_user" target="uc09">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_user" target="uc10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_user" target="uc11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_os" target="uc03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_os" target="uc05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_os" target="uc11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_timer" target="uc03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_timer" target="uc07">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_timer" target="uc08">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="act_hibp" target="uc18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="uc02" target="uc12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="uc13" target="uc01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="uc13" target="uc02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="uc14" target="uc02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="uc15" target="uc02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="uc01" target="uc16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="uc04" target="uc16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="uc10" target="uc16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="uc02" target="uc17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="uc03" target="uc17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="uc09" target="uc17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontFamily=GOSTRUS Type A;fontStyle=2;" edge="1" parent="1" source="uc18" target="uc07">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,32 @@
+digraph state_unlock_session {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans" bgcolor=white];
+  node [fontname="DejaVu Sans" fontsize=10 shape=box style=rounded color=black fillcolor=white];
+  edge [fontname="DejaVu Sans" fontsize=9 color=black];
+
+  init [shape=circle label="" width=0.22 style=filled fillcolor=black];
+  fin  [shape=doublecircle label="" width=0.22 style=filled fillcolor=black];
+
+  prep   [label="Подготовка окна\nразблокировки"];
+  wait   [label="Ожидание ввода\nмастер-пароля"];
+  check  [label="Проверка заголовка\nи расшифровка"];
+  delay  [label="Вход временно\nограничен (2..30 с)"];
+  backup [label="Предложение\nрезервной копии"];
+  active [label="Активный сеанс\nхранилища"];
+  close  [label="Завершение сеанса\nи затирание памяти"];
+
+  init -> prep [label="[запуск приложения]"];
+  prep -> delay [label="[задержка активна]"];
+  prep -> wait [label="[форма готова]"];
+  delay -> wait [label="[таймер задержки истёк]"];
+  wait -> check [label="[введены пароль и файл]"];
+  check -> wait [label="[неверный пароль, ошибок < 3]"];
+  check -> delay [label="[ошибок >= 3]"];
+  check -> backup [label="[файл повреждён]"];
+  backup -> check [label="[выбрана резервная копия]"];
+  backup -> close [label="[отмена]"];
+  check -> active [label="[данные расшифрованы]"];
+  active -> close [label="[блокировка / таймер / сон ОС]"];
+  wait -> close [label="[закрытие приложения]"];
+  close -> fin [label="[память и буфер очищены]"];
+}
