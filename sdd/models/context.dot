@@ -1,0 +1,25 @@
+digraph context {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans" bgcolor=white pad=0.35];
+  node  [fontname="DejaVu Sans" fontsize=11 style="rounded,filled" fillcolor="#f5f7fa" color="#52606d"];
+  edge  [fontname="DejaVu Sans" fontsize=10 color="#52606d" fontcolor="#323f4b"];
+
+  user    [label="Владелец хранилища\n[человек]\nуправляет паролями и 2FA" shape=box fillcolor="#e6effa" color="#2f6db3"];
+  keynest [label="KeyNest 1.0\n[настольное приложение]\nC++20, Qt 6 Widgets, libsodium\nхранилище, генератор, аудит, TOTP, PDF" shape=box penwidth=2 fillcolor="#2f6db3" fontcolor=white color="#1d4d85"];
+  vault   [label="Файл хранилища *.knv\n[локальный файл]\nXChaCha20-Poly1305" shape=note];
+  keyfile [label="Ключевой файл *.key\n[необязательно]\nвторой фактор (локально)" shape=note fillcolor="#fff6dd" color="#b7791f"];
+  backups [label="Резервные копии\nbackup/*.knv\nротация 1–50 копий" shape=folder];
+  cloud   [label="Облачная папка\n[необязательно]\nOneDrive / Google Drive" shape=folder style="dashed,filled"];
+  os      [label="ОС Windows / Linux\nбуфер обмена, сон/блок,\nпринтер PDF (Emergency Kit)" shape=box3d];
+  browser [label="Веб-браузер\nоткрытие URL, CSV-экспорт" shape=box];
+  hibp    [label="Have I Been Pwned API\n[внешняя система]\nPwned Passwords v3" shape=box style="rounded,dashed,filled"];
+
+  user -> keynest    [label="мастер-пароль, работа с записями"];
+  keynest -> vault   [label="атомарное чтение/запись (KNV1)"];
+  keynest -> keyfile [label="потоковое чтение BLAKE2b-256"];
+  keynest -> backups [label="копия при сохранении"];
+  vault -> cloud     [label="синхронизация облачным клиентом" style=dashed];
+  keynest -> os      [label="флаги буфера, события сна, PDF"];
+  keynest -> browser [label="открытие http/https URL"];
+  keynest -> hibp    [label="HTTPS: 5 символов SHA-1 (k-анонимность)"];
+}

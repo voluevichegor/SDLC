@@ -1,0 +1,23 @@
+title: Базовая разблокировка хранилища (REQ-FUNC-002, REQ-SEC-001, REQ-SEC-006)
+participant U: Пользователь
+participant UI: UnlockDialog (GUI)
+participant W: WorkerThread
+participant C: KeyDeriver / AeadCipher
+participant S: VaultStorage (.knv)
+
+U -> UI: Вводит мастер-пароль и нажимает «Разблокировать»
+UI -> UI: Проверка таймера задержки (Backoff)
+UI -> W: startUnlock(path, masterPassword)
+W -> S: readHeaderAndCiphertext(path)
+S --> W: KNV1 header (salt, nonce, params) + ciphertext
+W -> C: deriveKey(Argon2id, master, salt) -> SecureBuffer
+W -> C: decrypt(XChaCha20-Poly1305, key, nonce, AAD=header)
+== Неверный мастер-пароль или повреждённый файл ==
+C --> W: Ошибка аутентификации AEAD
+W --> UI: unlockFailed(reason)
+UI -> UI: Увеличить счётчик попыток (задержка 2..30 с)
+UI --> U: «Неверный мастер-пароль» или предложение резервной копии
+== Успешная расшифровка ==
+C --> W: JSON payload + очистка временных буферов
+W --> UI: unlockSucceeded(VaultSession)
+UI --> U: Открыть MainWindow, запустить IdleLockTimer
