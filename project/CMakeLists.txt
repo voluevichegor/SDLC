@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(KeyNest VERSION 0.1.0 LANGUAGES CXX)
+project(KeyNest VERSION 0.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -12,6 +12,10 @@ add_library(keynest_core STATIC
     core/src/vault_model.cpp
     core/src/strength_evaluator.cpp
     core/src/logger.cpp
+    core/src/crypto_provider.cpp
+    core/src/profile_store.cpp
+    core/src/vault_repository.cpp
+    core/src/unlock_service.cpp
 )
 
 target_include_directories(keynest_core PUBLIC
